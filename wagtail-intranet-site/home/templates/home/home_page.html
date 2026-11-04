@@ -1,21 +1,22 @@
-{% extends "base.html" %}
-{% load static %}
+{% extends "content/layout.html" %}
+{% load wagtailcore_tags %}
 
 {% block body_class %}template-homepage{% endblock %}
 
-{% block extra_css %}
+{% block main %}
+<h1>{{ page.title }}</h1>
 
-{% comment %}
-Delete the line below if you're just getting started and want to remove the welcome screen!
-{% endcomment %}
-<link rel="stylesheet" href="{% static 'css/welcome_page.css' %}">
-{% endblock extra_css %}
+<p class="lead">Guidance, policies and support for working here.</p>
 
-{% block content %}
-
-{% comment %}
-Delete the line below if you're just getting started and want to remove the welcome screen!
-{% endcomment %}
-{% include 'home/welcome_page.html' %}
-
-{% endblock content %}
+{% for section in page.get_children.live.specific %}
+<section>
+    <h2><a href="{% pageurl section %}">{{ section.title }}</a></h2>
+    {% if section.intro %}<p>{{ section.intro }}</p>{% endif %}
+    <ul>
+        {% for child in section.get_children.live %}
+        <li><a href="{% pageurl child %}">{{ child.title }}</a></li>
+        {% endfor %}
+    </ul>
+</section>
+{% endfor %}
+{% endblock main %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'content/content.css' %}">
+{% endblock extra_css %}
+
+{% block content %}
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="site-header">
+    <div class="container site-header__inner">
+        {% wagtail_site as current_site %}
+        <a class="site-header__title" href="/">{% firstof current_site.site_name "The Intranet" %}</a>
+        <form class="site-header__search" action="{% url 'search' %}" method="get" role="search">
+            <label class="visually-hidden" for="site-search">Search the intranet</label>
+            <input id="site-search" name="query" type="search" placeholder="Search">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+</header>
+
+<div class="container">
+    {% block breadcrumbs %}
+    {% include "content/includes/breadcrumbs.html" %}
+    {% endblock breadcrumbs %}
+
+    <main id="main-content">
+        {% block main %}{% endblock main %}
+    </main>
+</div>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>This is an example intranet used for recruitment exercises. All content is fictional.</p>
+    </div>
+</footer>
+{% endblock content %}

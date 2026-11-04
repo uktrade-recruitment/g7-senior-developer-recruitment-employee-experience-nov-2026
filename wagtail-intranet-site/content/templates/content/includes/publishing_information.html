@@ -1,0 +1,37 @@
+<details class="publishing-information">
+    <summary>Publishing information</summary>
+    <div>
+        {% if page.first_published_at %}
+        <p>
+            <time datetime="{{ page.first_published_at|date:'c' }}">Published: {{ page.first_published_at|date:"j F Y, g:ia" }}</time>
+            <br>
+            <time datetime="{{ page.last_published_at|date:'c' }}">Updated: {{ page.last_published_at|date:"j F Y, g:ia" }}</time>
+        </p>
+        {% endif %}
+
+        {% if page.contact_email %}
+        <p>Contact email: <a href="mailto:{{ page.contact_email }}">{{ page.contact_email }}</a></p>
+        {% endif %}
+
+        {% if page.page_updates %}
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Date</th>
+                    <th scope="col">Editor</th>
+                    <th scope="col">Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for update in page.page_updates %}
+                <tr>
+                    <td>{{ update.value.update_time|date:"j F Y, g:ia" }}</td>
+                    <td>{{ update.value.name|default:"-" }}</td>
+                    <td>{{ update.value.note|default:"-" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+</details>
