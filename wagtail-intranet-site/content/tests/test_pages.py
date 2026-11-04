@@ -1,5 +1,6 @@
-from django.core.management import call_command
-from django.test import TestCase
+from django.contrib.auth import get_user_model
+from django.core.management import CommandError, call_command
+from django.test import TestCase, override_settings
 
 from content.models import ContentPage, SectionPage
 from content.seed_data import SECTIONS
@@ -82,6 +83,30 @@ class SeedPagesTests(TestCase):
         self.assertContains(response, "Publishing information")
         self.assertContains(response, page.contact_email)
         self.assertContains(response, "Clarified expectations for team days.")
+
+
+class DevUserTests(TestCase):
+    @override_settings(DEBUG=True)
+    def test_creates_superuser_once(self):
+        call_command("seed_pages", "--create-dev-user", verbosity=0)
+        call_command("seed_pages", "--create-dev-user", verbosity=0)
+
+        users = get_user_model().objects.filter(username="admin")
+        self.assertEqual(users.count(), 1)
+        self.assertTrue(users.get().is_superuser)
+        self.assertTrue(users.get().check_password("dev-password-123"))
+
+    @override_settings(DEBUG=False)
+    def test_refuses_to_create_superuser_when_debug_is_off(self):
+        with self.assertRaises(CommandError):
+            call_command("seed_pages", "--create-dev-user", verbosity=0)
+
+        self.assertFalse(get_user_model().objects.filter(username="admin").exists())
+
+    def test_no_user_is_created_by_default(self):
+        call_command("seed_pages", verbosity=0)
+
+        self.assertFalse(get_user_model().objects.filter(username="admin").exists())
 
 
 class ContentPageTests(TestCase):

@@ -17,11 +17,13 @@ This project uses [Poetry](https://python-poetry.org/) and requires Python 3.13 
    poetry run python manage.py migrate
    ```
 
-3. Create a superuser so you can log in to the Wagtail admin:
+3. Create the example pages, plus a local admin user:
 
    ```bash
-   poetry run python manage.py createsuperuser
+   poetry run python manage.py seed_pages --create-dev-user
    ```
+
+   You can then log in at <http://127.0.0.1:8000/admin/> with the username `admin` and the password `dev-password-123`. Leave out `--create-dev-user` if you would rather create your own with `poetry run python manage.py createsuperuser`.
 
 4. Start the development server:
 
@@ -30,3 +32,13 @@ This project uses [Poetry](https://python-poetry.org/) and requires Python 3.13 
    ```
 
 The site is then available at <http://127.0.0.1:8000/> and the Wagtail admin at <http://127.0.0.1:8000/admin/>.
+
+## Running the tests
+
+```bash
+poetry run python manage.py test
+```
+
+## Example content
+
+The example pages are fictional. They are defined in `content/seed_data.py` and created by the `seed_pages` command, which is safe to run more than once. The `admin` user is for local development only. The command refuses to create it unless `DEBUG` is on.

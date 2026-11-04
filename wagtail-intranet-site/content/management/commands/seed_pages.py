@@ -1,5 +1,7 @@
 import re
 
+from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from wagtail.models import Page, Site
@@ -9,6 +11,13 @@ from content.seed_data import SECTIONS
 
 
 LINK_PATTERN = re.compile(r"\[\[([\w-]+)\|([^\]]+)\]\]")
+
+# Credentials for local development only. Never used unless --create-dev-user
+# is passed and DEBUG is on. The password is deliberately 14+ characters: some
+# OpenSSL builds (seen with 3.0.2 on pyenv Python) fail to hash very short
+# passwords with PBKDF2 ("invalid key length").
+DEV_USERNAME = "admin"
+DEV_PASSWORD = "dev-password-123"
 
 BLOCK_TYPES = {
     "h2": "heading2",
@@ -23,8 +32,21 @@ class Command(BaseCommand):
         "Safe to run more than once: existing pages are updated, not duplicated."
     )
 
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "--create-dev-user",
+            action="store_true",
+            help=(
+                f"Also create a superuser called '{DEV_USERNAME}' with the "
+                f"password '{DEV_PASSWORD}'. Only works when DEBUG is on."
+            ),
+        )
+
     @transaction.atomic
     def handle(self, *args, **options):
+        if options["create_dev_user"]:
+            self.create_dev_user()
+
         home = self.get_home_page()
 
         # Pass 1: create every page so that links between pages can be resolved.
@@ -57,6 +79,28 @@ class Command(BaseCommand):
                 f"under '{home.title}'."
             )
         )
+
+    def create_dev_user(self) -> None:
+        if not settings.DEBUG:
+            raise CommandError(
+                "--create-dev-user is only allowed when DEBUG is on."
+            )
+
+        user_model = get_user_model()
+        user, created = user_model.objects.get_or_create(
+            username=DEV_USERNAME,
+            defaults={"email": "admin@example.org"},
+        )
+        if created:
+            user.is_staff = True
+            user.is_superuser = True
+            user.set_password(DEV_PASSWORD)
+            user.save()
+            self.stdout.write(
+                f"Created superuser '{DEV_USERNAME}' (password '{DEV_PASSWORD}')."
+            )
+        else:
+            self.stdout.write(f"Superuser '{DEV_USERNAME}' already exists.")
 
     def get_home_page(self) -> Page:
         try:
