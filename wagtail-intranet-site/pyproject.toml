@@ -24,7 +24,8 @@ dev = [
     "ruff (>=0.8.0)",
     "pre-commit (>=4.0.0)",
     "mypy (>=1.13.0)",
-    "django-stubs[compatible-mypy] (>=5.2.0,<5.3.0)"
+    "django-stubs[compatible-mypy] (>=5.2.0,<5.3.0)",
+    "pytest-playwright (>=0.7)"
 ]
 
 [tool.mypy]
@@ -52,7 +53,7 @@ ignore = ["E501"]  # long strings are left to the formatter
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.settings.dev"
 python_files = ["test_*.py", "tests.py"]
-addopts = "--cov --cov-report=term-missing --cov-fail-under=100"
+addopts = "--cov --cov-report=term-missing --cov-fail-under=100 --ignore=e2e"
 
 [tool.coverage.run]
 source = ["."]

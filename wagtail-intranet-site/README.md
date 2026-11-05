@@ -8,42 +8,44 @@ A prototype intranet built with [Wagtail](https://wagtail.org/) (Django). It has
 - [Poetry](https://python-poetry.org/) 2.x
 - Node.js 24 LTS and npm 11 (version pinned in `.node-version`; for example, with fnm, nodenv or mise, or `nvm install $(cat .node-version)`)
 
-Run every command in this README from this directory (`wagtail-intranet-site/`).
+Run every command in this README from this directory (`wagtail-intranet-site/`). Commands are wrapped in a `Makefile`; run `make help` to list them all.
 
 ## Setup
+
+For a one-step setup, run `make setup`. It runs steps 1 to 4 below. The individual steps are:
 
 1. Create a virtual environment and install the dependencies from `poetry.lock`:
 
    ```bash
-   poetry env use 3.13
-   poetry install
+   make env
+   make install
    ```
 
 2. Install the Node dependencies:
 
    ```bash
    nvm use $(cat .node-version)
-   npm install
+   make node
    ```
 
 3. Create the database tables:
 
    ```bash
-   poetry run python manage.py migrate
+   make migrate
    ```
 
 4. Create the example pages and a local admin user:
 
    ```bash
-   poetry run python manage.py seed_pages --create-dev-user
+   make seed
    ```
 
-   You can safely run this command more than once. It updates existing pages and does not create duplicates. Leave out `--create-dev-user` if you'd rather create your own user with `poetry run python manage.py createsuperuser`.
+   You can safely run this command more than once. It updates existing pages and does not create duplicates. `make seed` passes `--create-dev-user`; if you'd rather create your own user, run `poetry run python manage.py seed_pages` and then `make superuser`.
 
 5. Start the development server:
 
    ```bash
-   poetry run python manage.py runserver
+   make run
    ```
 
 The site is at <http://127.0.0.1:8000/> and the Wagtail admin is at <http://127.0.0.1:8000/admin/>.
@@ -71,18 +73,29 @@ Settings default to `config.settings.dev`. `config/settings/production.py` reads
 ## Running the tests
 
 ```bash
-poetry run pytest
+make test
 ```
 
 The tests use pytest and pytest-django. `python manage.py test` will not find them. A test run also measures line and branch coverage, and fails if coverage drops below 100%. When you change behaviour, add or update tests in `content/tests/`, `home/tests.py` or `search/tests.py`.
 
+## Running the browser tests
+
+The Playwright tests in `e2e/` cover the main user journeys: navigating from the home page, breadcrumbs, "on this page" links, internal links, publishing information, search and 404s. They start a live server with a seeded temporary database. `make test` ignores them. Install the browser once, then run:
+
+```bash
+make browsers
+make e2e
+```
+
+Add `ARGS=--headed` (`make e2e ARGS=--headed`) to watch the browser.
+
 ## Linting, formatting and type checking
 
 ```bash
-poetry run ruff check .          # lint (add --fix to auto-fix)
-poetry run ruff format .         # format
-poetry run ruff format --check . # check formatting only
-poetry run mypy .                # type check (uses the django-stubs plugin)
+make lint          # lint (make lint-fix to auto-fix)
+make format        # format
+make format-check  # check formatting only
+make typecheck     # type check (uses the django-stubs plugin)
 ```
 
 All configuration is in `pyproject.toml`.
@@ -92,17 +105,30 @@ All configuration is in `pyproject.toml`.
 The hooks run ruff (lint and format) and mypy on every commit. The configuration is in `.pre-commit-config.yaml` at the repository root. Install the hooks once:
 
 ```bash
-poetry run pre-commit install
+make hooks
 ```
 
 To run them against all files:
 
 ```bash
-poetry run pre-commit run --all-files
+make pre-commit
 ```
 
 ## Before you push
 
 ```bash
-poetry run ruff check . && poetry run ruff format --check . && poetry run mypy . && poetry run pytest
+make check
 ```
+
+This runs `make lint`, `make format-check`, `make typecheck` and `make test`.
+
+## Continuous integration
+
+The GitHub Actions workflow in `.github/workflows/ci.yml` (at the repository root) runs on every pull request and every push to `main`. It has two jobs that run in parallel:
+
+| Job | What it runs |
+| --- | --- |
+| `checks` | `make lint`, `make format-check`, `make typecheck` and `make test` (including the 100% coverage requirement) |
+| `e2e` | `make e2e`: the Playwright browser tests in `e2e/`, using headless Chromium |
+
+Pre-commit runs only the fast checks (ruff and mypy). The unit tests and browser tests run in CI, so run `make check` and `make e2e` before you push. A new push to the same branch cancels any CI run still in progress. If the `e2e` job fails, the `test-results` folder is uploaded as an artifact, if one was created.
