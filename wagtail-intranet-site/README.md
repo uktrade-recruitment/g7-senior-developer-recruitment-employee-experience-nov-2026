@@ -36,7 +36,7 @@ The site is then available at <http://127.0.0.1:8000/> and the Wagtail admin at 
 ## Running the tests
 
 ```bash
-poetry run python manage.py test
+poetry run pytest
 ```
 
 ## Example content
