@@ -41,9 +41,17 @@ poetry run ruff format .         # format
 poetry run ruff format --check . # check formatting only
 ```
 
+## Type checking
+
+mypy runs with the django-stubs plugin (configured in `pyproject.toml`):
+
+```bash
+poetry run mypy .
+```
+
 ## Pre-commit hooks
 
-Ruff lint and format checks run on every commit. Install the hook once (from this directory):
+Ruff lint and format checks and mypy run on every commit. Install the hook once (from this directory):
 
 ```bash
 poetry run pre-commit install

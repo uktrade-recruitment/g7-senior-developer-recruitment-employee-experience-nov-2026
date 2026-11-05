@@ -7,3 +7,12 @@ repos:
         files: ^wagtail-intranet-site/
       - id: ruff-format
         files: ^wagtail-intranet-site/
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy
+        entry: bash -c 'cd wagtail-intranet-site && poetry run mypy .'
+        language: system
+        types: [python]
+        files: ^wagtail-intranet-site/
+        pass_filenames: false

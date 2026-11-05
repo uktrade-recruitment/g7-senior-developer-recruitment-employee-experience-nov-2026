@@ -21,7 +21,7 @@ def validate_description_word_count(value: str) -> None:
 class BasePage(Page):
     """Fields and panels shared by every page type on the intranet."""
 
-    contact_email = models.EmailField(
+    contact_email: models.EmailField = models.EmailField(
         blank=True,
         help_text="Shown in the publishing information at the bottom of the page.",
     )
@@ -57,7 +57,7 @@ class ContentPage(BasePage):
     parent_page_types = ["home.HomePage", "content.SectionPage", "content.ContentPage"]
     subpage_types = ["content.ContentPage"]
 
-    description = models.TextField(
+    description: models.TextField = models.TextField(
         blank=True,
         validators=[validate_description_word_count],
         help_text=(
@@ -104,7 +104,7 @@ class SectionPage(BasePage):
     parent_page_types = ["home.HomePage", "content.SectionPage"]
     subpage_types = ["content.SectionPage", "content.ContentPage"]
 
-    intro = models.TextField(
+    intro: models.TextField = models.TextField(
         blank=True,
         help_text="A short introduction shown above the list of pages.",
     )
