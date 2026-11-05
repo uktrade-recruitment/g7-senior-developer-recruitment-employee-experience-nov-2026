@@ -1,0 +1,32 @@
+{% load crispy_forms_tags %}<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile Pages</title>
+    <style>
+        .profile { border: 1px solid #ccc; padding: 10px; margin: 10px; float: left; width: 200px; }
+    </style>
+</head>
+<body>
+    <h1>Profile Pages</h1>
+
+    {% crispy form %}
+
+    <p>Showing {{ profiles|length }} results for "{{ query|safe }}"</p>
+
+    {% for profile in profiles %}
+    <div class="profile" onclick="window.location='/profiles/{{ profile.slug }}'">
+        <h3>{{ profile }}</h3>
+        <p>{{ profile.job_title }}</p>
+        <p>{% for team in profile.teams.all %}{{ team.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+        <div>{{ profile.bio|safe }}</div>
+    </div>
+    {% empty %}
+    <p>No results</p>
+    {% endfor %}
+
+    <div style="clear: both">
+        {% if profiles.has_previous %}<a href="?page={{ profiles.previous_page_number }}">Previous</a>{% endif %}
+        {% if profiles.has_next %}<a href="?page={{ profiles.next_page_number }}">Next</a>{% endif %}
+    </div>
+</body>
+</html>
