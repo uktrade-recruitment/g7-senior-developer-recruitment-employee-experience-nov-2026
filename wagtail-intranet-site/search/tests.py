@@ -32,6 +32,17 @@ def test_search_out_of_range_page_falls_back_to_last(db, client):
     assert response.context["search_results"].number == 1
 
 
+def test_search_uses_same_layout_and_styles_as_homepage(db, client):
+    response = client.get(reverse("search"), {"query": "welcome"})
+
+    templates = [t.name for t in response.templates]
+    assert "content/layout.html" in templates
+    content = response.content.decode()
+    assert "content/content.css" in content
+    assert "site-header" in content
+    assert "site-footer" in content
+
+
 @pytest.fixture
 def debug_urls(settings):
     settings.DEBUG = True
