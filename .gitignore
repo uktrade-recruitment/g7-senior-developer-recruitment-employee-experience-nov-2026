@@ -7,3 +7,5 @@ __pycache__
 .coverage
 .pytest_cache/
 pytest_out.txt
+
+node_modules/

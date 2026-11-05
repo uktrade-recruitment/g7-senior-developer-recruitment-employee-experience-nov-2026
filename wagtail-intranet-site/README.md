@@ -6,6 +6,7 @@ A prototype intranet built with [Wagtail](https://wagtail.org/) (Django). It has
 
 - Python 3.13 (for example, installed with `pyenv install 3.13`)
 - [Poetry](https://python-poetry.org/) 2.x
+- Node.js 24 LTS and npm 11 (version pinned in `.node-version`; for example, with fnm, nodenv or mise, or `nvm install $(cat .node-version)`)
 
 Run every command in this README from this directory (`wagtail-intranet-site/`).
 
@@ -18,13 +19,20 @@ Run every command in this README from this directory (`wagtail-intranet-site/`).
    poetry install
    ```
 
-2. Create the database tables:
+2. Install the Node dependencies:
+
+   ```bash
+   nvm use $(cat .node-version)
+   npm install
+   ```
+
+3. Create the database tables:
 
    ```bash
    poetry run python manage.py migrate
    ```
 
-3. Create the example pages and a local admin user:
+4. Create the example pages and a local admin user:
 
    ```bash
    poetry run python manage.py seed_pages --create-dev-user
@@ -32,7 +40,7 @@ Run every command in this README from this directory (`wagtail-intranet-site/`).
 
    You can safely run this command more than once. It updates existing pages and does not create duplicates. Leave out `--create-dev-user` if you'd rather create your own user with `poetry run python manage.py createsuperuser`.
 
-4. Start the development server:
+5. Start the development server:
 
    ```bash
    poetry run python manage.py runserver
@@ -46,7 +54,7 @@ The site is at <http://127.0.0.1:8000/> and the Wagtail admin is at <http://127.
 
 ### Resetting the database
 
-The SQLite database (`db.sqlite3`) is git-ignored. To start again, delete it and repeat steps 2 and 3.
+The SQLite database (`db.sqlite3`) is git-ignored. To start again, delete it and repeat steps 3 and 4.
 
 ## Project layout
 
