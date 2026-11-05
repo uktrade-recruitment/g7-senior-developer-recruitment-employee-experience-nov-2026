@@ -1,0 +1,32 @@
+{% load crispy_forms_tags %}<!DOCTYPE html>
+<html>
+<head>
+    <title>People Finder</title>
+    <style>
+        .person { border: 1px solid #ccc; padding: 10px; margin: 10px; float: left; width: 200px; }
+    </style>
+</head>
+<body>
+    <h1>People Finder</h1>
+
+    {% crispy form %}
+
+    <p>Showing {{ people|length }} results for "{{ query|safe }}"</p>
+
+    {% for person in people %}
+    <div class="person" onclick="window.location='/people/{{ person.slug }}'">
+        <h3>{{ person }}</h3>
+        <p>{{ person.job_title }}</p>
+        <p>{% for team in person.teams.all %}{{ team.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+        <div>{{ person.bio|safe }}</div>
+    </div>
+    {% empty %}
+    <p>No results</p>
+    {% endfor %}
+
+    <div style="clear: both">
+        {% if people.has_previous %}<a href="?page={{ people.previous_page_number }}">Previous</a>{% endif %}
+        {% if people.has_next %}<a href="?page={{ people.next_page_number }}">Next</a>{% endif %}
+    </div>
+</body>
+</html>
