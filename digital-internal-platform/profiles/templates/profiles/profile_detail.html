@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}{{ profile }}{% endblock %}
+
+{% block content %}
+<h1>{{ profile.first_name }} {{ profile.last_name }}</h1>
+<p>{{ profile.job_title }}</p>
+<p>Email: <a href="mailto:{{ profile.email }}">{{ profile.email }}</a></p>
+<p>Location: {{ profile.location }}</p>
+<div class="bio">{{ profile.bio|safe }}</div>
+<a href="/profiles/{{ profile.slug }}/edit/">Edit profile</a>
+{% endblock %}
