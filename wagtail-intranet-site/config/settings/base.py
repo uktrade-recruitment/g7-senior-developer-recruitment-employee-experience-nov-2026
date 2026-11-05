@@ -27,6 +27,7 @@ INSTALLED_APPS = [
     "home",
     "content",
     "search",
+    "people",
     "wagtail.contrib.forms",
     "wagtail.contrib.redirects",
     "wagtail.contrib.table_block",
@@ -148,6 +149,7 @@ STATIC_ROOT = BASE_DIR / "static"
 STATIC_URL = "/static/"
 
 MEDIA_ROOT = BASE_DIR / "media"
+PEOPLE_FINDER_PAGE_SIZE = 20
 MEDIA_URL = "/media/"
 
 # Default storage settings

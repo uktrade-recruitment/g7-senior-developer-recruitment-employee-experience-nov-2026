@@ -12,6 +12,8 @@ urlpatterns = [
     path("admin/", include(wagtailadmin_urls)),
     path("documents/", include(wagtaildocs_urls)),
     path("search/", search_views.SearchView.as_view(), name="search"),
+    # People Finder
+    path("people/", include("people.urls")),
 ]
 
 
