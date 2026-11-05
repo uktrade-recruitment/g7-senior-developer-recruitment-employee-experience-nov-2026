@@ -1,10 +1,17 @@
 # wagtail-intranet-site
 
+A prototype intranet built with [Wagtail](https://wagtail.org/) (Django). It has section and content pages with breadcrumbs, "on this page" navigation, publishing information and fictional example content.
+
+## Requirements
+
+- Python 3.13 (for example, installed with `pyenv install 3.13`)
+- [Poetry](https://python-poetry.org/) 2.x
+
+Run every command in this README from this directory (`wagtail-intranet-site/`).
+
 ## Setup
 
-This project uses [Poetry](https://python-poetry.org/) and requires Python 3.13 (for example, installed with `pyenv install 3.13`).
-
-1. From the project root, create a virtual environment with the right Python version and install the dependencies from `poetry.lock`:
+1. Create a virtual environment and install the dependencies from `poetry.lock`:
 
    ```bash
    poetry env use 3.13
@@ -17,13 +24,13 @@ This project uses [Poetry](https://python-poetry.org/) and requires Python 3.13 
    poetry run python manage.py migrate
    ```
 
-3. Create the example pages, plus a local admin user:
+3. Create the example pages and a local admin user:
 
    ```bash
    poetry run python manage.py seed_pages --create-dev-user
    ```
 
-   You can then log in at <http://127.0.0.1:8000/admin/> with the username `admin` and the password `dev-password-123`. Leave out `--create-dev-user` if you would rather create your own with `poetry run python manage.py createsuperuser`.
+   You can safely run this command more than once. It updates existing pages and does not create duplicates. Leave out `--create-dev-user` if you'd rather create your own user with `poetry run python manage.py createsuperuser`.
 
 4. Start the development server:
 
@@ -31,33 +38,27 @@ This project uses [Poetry](https://python-poetry.org/) and requires Python 3.13 
    poetry run python manage.py runserver
    ```
 
-The site is then available at <http://127.0.0.1:8000/> and the Wagtail admin at <http://127.0.0.1:8000/admin/>.
+The site is at <http://127.0.0.1:8000/> and the Wagtail admin is at <http://127.0.0.1:8000/admin/>.
 
-## Linting and formatting
+### Local admin user
 
-```bash
-poetry run ruff check .          # lint (add --fix to auto-fix)
-poetry run ruff format .         # format
-poetry run ruff format --check . # check formatting only
-```
+`--create-dev-user` creates a superuser with the username `admin` and the password `dev-password-123`. It is for local development only. The command refuses to create the user unless `DEBUG` is on.
 
-## Type checking
+### Resetting the database
 
-mypy runs with the django-stubs plugin (configured in `pyproject.toml`):
+The SQLite database (`db.sqlite3`) is git-ignored. To start again, delete it and repeat steps 2 and 3.
 
-```bash
-poetry run mypy .
-```
+## Project layout
 
-## Pre-commit hooks
+| Path | Purpose |
+| --- | --- |
+| `config/` | Project settings (`base`, `dev`, `production`), URLs and base templates |
+| `home/` | The home page model and templates |
+| `content/` | Section and content page models, StreamField blocks (`blocks.py`), templates and the `seed_pages` command |
+| `content/seed_data.py` | The fictional example pages |
+| `search/` | The search view and template |
 
-Ruff lint and format checks and mypy run on every commit. Install the hook once (from this directory):
-
-```bash
-poetry run pre-commit install
-```
-
-Run the hooks against all files manually with `poetry run pre-commit run --all-files`.
+Settings default to `config.settings.dev`. `config/settings/production.py` is not ready for deployment yet. You still need to set `SECRET_KEY` and `ALLOWED_HOSTS`, for example in `config/settings/local.py`.
 
 ## Running the tests
 
@@ -65,6 +66,35 @@ Run the hooks against all files manually with `poetry run pre-commit run --all-f
 poetry run pytest
 ```
 
-## Example content
+The tests use pytest and pytest-django. `python manage.py test` will not find them. A test run also measures line and branch coverage, and fails if coverage drops below 100%. When you change behaviour, add or update tests in `content/tests/`, `home/tests.py` or `search/tests.py`.
 
-The example pages are fictional. They are defined in `content/seed_data.py` and created by the `seed_pages` command, which is safe to run more than once. The `admin` user is for local development only. The command refuses to create it unless `DEBUG` is on.
+## Linting, formatting and type checking
+
+```bash
+poetry run ruff check .          # lint (add --fix to auto-fix)
+poetry run ruff format .         # format
+poetry run ruff format --check . # check formatting only
+poetry run mypy .                # type check (uses the django-stubs plugin)
+```
+
+All configuration is in `pyproject.toml`.
+
+## Pre-commit hooks
+
+The hooks run ruff (lint and format) and mypy on every commit. The configuration is in `.pre-commit-config.yaml` at the repository root. Install the hooks once:
+
+```bash
+poetry run pre-commit install
+```
+
+To run them against all files:
+
+```bash
+poetry run pre-commit run --all-files
+```
+
+## Before you push
+
+```bash
+poetry run ruff check . && poetry run ruff format --check . && poetry run mypy . && poetry run pytest
+```
