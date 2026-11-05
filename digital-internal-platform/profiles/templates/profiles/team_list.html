@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Teams</h1>
+<ul>
+{% for team in object_list %}
+    <li>{{ team.name }} ({{ team.profiles.count }} people)</li>
+{% endfor %}
+</ul>
+{% endblock %}
