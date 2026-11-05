@@ -70,3 +70,6 @@ omit = [
 [tool.coverage.report]
 fail_under = 100
 show_missing = true
+
+[tool.poetry]
+package-mode = false
