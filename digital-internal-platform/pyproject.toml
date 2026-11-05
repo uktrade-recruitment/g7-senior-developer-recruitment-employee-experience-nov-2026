@@ -66,6 +66,7 @@ omit = [
     "config/settings/production.py",
     "*/tests/*",
     "*/tests.py",
+    "profiles/*",  # generated code
 ]
 
 [tool.coverage.report]
