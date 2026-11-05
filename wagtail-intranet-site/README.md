@@ -1,6 +1,6 @@
 # wagtail-intranet-site
 
-A prototype intranet built with [Wagtail](https://wagtail.org/) (Django). It has section and content pages with breadcrumbs, "on this page" navigation, publishing information and fictional example content.
+An intranet site built with [Wagtail](https://wagtail.org/) (Django). It has section and content pages with breadcrumbs, "on this page" navigation, publishing information and fictional example content.
 
 ## Requirements
 
@@ -66,7 +66,16 @@ The SQLite database (`db.sqlite3`) is git-ignored. To start again, delete it and
 | `home/` | The home page model and templates |
 | `content/` | Section and content page models, StreamField blocks (`blocks.py`), templates and the `seed_pages` command |
 | `content/seed_data.py` | The fictional example pages |
-| `search/` | The search view and template |
+| `search/` | The search view, its form (`forms.py`) and template |
+| `config/templates/intranet/` | The plain, unstyled `django-crispy-forms` template pack used to render forms |
+
+### Forms
+
+Forms are Django forms rendered with [django-crispy-forms](https://pypi.org/project/django-crispy-forms/). Set the form's layout and method on a `FormHelper` in the form class, then render it with `{% crispy form %}` (see `search/forms.py` and `search/templates/search/search.html`). The project uses its own `intranet` template pack, which outputs plain HTML so that the site's own CSS applies. Do not write form HTML by hand.
+
+### Views
+
+Write views as Django class-based views (see `SearchView` in `search/views.py`), not function views. Register them in the URLconf with `.as_view()`.
 
 Settings default to `config.settings.dev`. `config/settings/production.py` reads `SECRET_KEY` from the `DJANGO_SECRET_KEY` environment variable and `ALLOWED_HOSTS` from `DJANGO_ALLOWED_HOSTS` (comma-separated), and fails at startup if either is missing. It is still not ready for deployment: it has no production database, static file serving or security headers.
 
@@ -102,7 +111,7 @@ All configuration is in `pyproject.toml`.
 
 ## Pre-commit hooks
 
-The hooks run ruff (lint and format) and mypy on every commit. The configuration is in `.pre-commit-config.yaml` at the repository root. Install the hooks once:
+The hooks run ruff (lint and format) and mypy on every commit. The configuration is in `.pre-commit-config.yaml` in this directory. Install the hooks once:
 
 ```bash
 make hooks

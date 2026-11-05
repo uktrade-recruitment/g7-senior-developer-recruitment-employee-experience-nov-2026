@@ -63,7 +63,7 @@ typecheck: ## Type check with mypy
 check: lint format-check typecheck test ## Run every check before you push
 
 hooks: ## Install the pre-commit hooks
-	$(POETRY_RUN) pre-commit install
+	$(POETRY_RUN) pre-commit install --config wagtail-intranet-site/.pre-commit-config.yaml
 
 pre-commit: ## Run the pre-commit hooks against all files
-	$(POETRY_RUN) pre-commit run --all-files
+	$(POETRY_RUN) pre-commit run --config .pre-commit-config.yaml --all-files

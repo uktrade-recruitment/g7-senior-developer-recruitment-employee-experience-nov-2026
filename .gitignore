@@ -10,4 +10,9 @@ pytest_out.txt
 
 node_modules/
 
-.ruff_cache
+.ruff_cache/
+
+# Interviewer-only material, never commit
+.answers/
+
+.mypy_cache/

@@ -445,6 +445,21 @@ argon2 = ["argon2-cffi (>=19.1.0)"]
 bcrypt = ["bcrypt"]
 
 [[package]]
+name = "django-crispy-forms"
+version = "2.7"
+description = "Best way to have Django DRY forms"
+optional = false
+python-versions = ">=3.10"
+groups = ["main"]
+files = [
+    {file = "django_crispy_forms-2.7-py3-none-any.whl", hash = "sha256:42a7ecb05ac3fd050d006dfe7aeceb7f318c30e5b5124ff619e2be252f36f096"},
+    {file = "django_crispy_forms-2.7.tar.gz", hash = "sha256:4c59bed60417375cba26cebb2c67ab350b655934670270b1c89dbcd7e60f1b4c"},
+]
+
+[package.dependencies]
+django = ">=5.2"
+
+[[package]]
 name = "django-filter"
 version = "26.2"
 description = "Django-filter is a reusable Django application for allowing users to filter querysets dynamically."
@@ -1836,4 +1851,4 @@ wand = ["Wand (>=0.6,<1.0)"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.13,<3.14"
-content-hash = "41904a9b6251cc4b1731ea2c258cec0b46813e9ee7fd51be952ff2906993d544"
+content-hash = "b278ba6d3e282b52cbfbbc99ebb84d11bb081a7095bf0e038e49522bb658a8b0"
