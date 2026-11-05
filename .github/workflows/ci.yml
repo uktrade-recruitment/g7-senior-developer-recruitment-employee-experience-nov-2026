@@ -17,8 +17,8 @@ defaults:
     working-directory: wagtail-intranet-site
 
 jobs:
-  checks:
-    name: Lint, type check and unit tests
+  lint:
+    name: Ruff lint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,11 +38,65 @@ jobs:
       - name: Ruff lint
         run: make lint
 
+  format:
+    name: Ruff format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Poetry
+        run: pipx install poetry
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: poetry
+          cache-dependency-path: wagtail-intranet-site/poetry.lock
+
+      - name: Install dependencies
+        run: make install
+
       - name: Ruff format
         run: make format-check
 
+  typecheck:
+    name: Mypy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Poetry
+        run: pipx install poetry
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: poetry
+          cache-dependency-path: wagtail-intranet-site/poetry.lock
+
+      - name: Install dependencies
+        run: make install
+
       - name: Mypy
         run: make typecheck
+
+  unit-tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Poetry
+        run: pipx install poetry
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: poetry
+          cache-dependency-path: wagtail-intranet-site/poetry.lock
+
+      - name: Install dependencies
+        run: make install
 
       - name: Unit tests (100% coverage required)
         run: make test

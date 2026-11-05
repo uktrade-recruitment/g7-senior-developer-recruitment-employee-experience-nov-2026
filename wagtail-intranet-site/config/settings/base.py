@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "modelcluster",
     "taggit",
     "django_filters",
+    "crispy_forms",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -80,6 +81,11 @@ TEMPLATES = [
         },
     },
 ]
+
+# Forms are rendered with django-crispy-forms using our own plain template pack
+# in config/templates/intranet/.
+CRISPY_ALLOWED_TEMPLATE_PACKS = ["intranet"]
+CRISPY_TEMPLATE_PACK = "intranet"
 
 WSGI_APPLICATION = "config.wsgi.application"
 
