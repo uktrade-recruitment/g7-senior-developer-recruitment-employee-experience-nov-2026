@@ -10,13 +10,15 @@ Body parts are ``(kind, value)`` tuples:
 - ``("table", [["Header", "Header"], ["Cell", "Cell"]])``
 """
 
+from typing import Any
+
 CONTACT_HR = "people-team@example.org"
 CONTACT_FACILITIES = "facilities@example.org"
 CONTACT_IT = "it-support@example.org"
 CONTACT_WELLBEING = "wellbeing@example.org"
 CONTACT_SECURITY = "security@example.org"
 
-SECTIONS = [
+SECTIONS: list[dict[str, Any]] = [
     {
         "title": "Working here",
         "slug": "working-here",

@@ -32,6 +32,7 @@ python_version = "3.13"
 plugins = ["mypy_django_plugin.main"]
 exclude = ["/migrations/"]
 ignore_missing_imports = true
+check_untyped_defs = true
 
 [tool.django-stubs]
 django_settings_module = "config.settings.dev"

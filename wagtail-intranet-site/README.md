@@ -58,7 +58,7 @@ The SQLite database (`db.sqlite3`) is git-ignored. To start again, delete it and
 | `content/seed_data.py` | The fictional example pages |
 | `search/` | The search view and template |
 
-Settings default to `config.settings.dev`. `config/settings/production.py` is not ready for deployment yet. You still need to set `SECRET_KEY` and `ALLOWED_HOSTS`, for example in `config/settings/local.py`.
+Settings default to `config.settings.dev`. `config/settings/production.py` reads `SECRET_KEY` from the `DJANGO_SECRET_KEY` environment variable and `ALLOWED_HOSTS` from `DJANGO_ALLOWED_HOSTS` (comma-separated), and fails at startup if either is missing. It is still not ready for deployment: it has no production database, static file serving or security headers.
 
 ## Running the tests
 

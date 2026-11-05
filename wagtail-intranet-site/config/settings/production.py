@@ -1,6 +1,12 @@
+import os
+
 from .base import *
 
 DEBUG = False
+
+# Required: fail fast at startup if these are not set.
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
+ALLOWED_HOSTS = os.environ["DJANGO_ALLOWED_HOSTS"].split(",")
 
 # ManifestStaticFilesStorage is recommended in production, to prevent
 # outdated JavaScript / CSS assets being served from cache

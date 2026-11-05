@@ -59,6 +59,20 @@ def test_internal_links_are_resolved(seeded, client):
     assert "[[" not in html
 
 
+def test_description_is_searchable(seeded, client):
+    home = SectionPage.objects.first().get_parent()
+    page = ContentPage(
+        title="Plain title",
+        slug="plain-title",
+        description="Contains the word zanzibarite only here.",
+    )
+    home.add_child(instance=page)
+
+    response = client.get("/search/", {"query": "zanzibarite"})
+
+    assert [result.pk for result in response.context["search_results"]] == [page.pk]
+
+
 def test_breadcrumbs_show_ancestors(seeded, client):
     page = ContentPage.objects.get(slug="flexible-working")
 
