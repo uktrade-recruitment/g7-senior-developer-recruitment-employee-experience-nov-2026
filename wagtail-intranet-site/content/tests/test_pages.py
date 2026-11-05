@@ -6,7 +6,6 @@ from django.core.management import CommandError, call_command
 from content.models import ContentPage, SectionPage
 from content.seed_data import SECTIONS
 
-
 EXPECTED_SECTIONS = len(SECTIONS)
 EXPECTED_CONTENT_PAGES = sum(len(section["pages"]) for section in SECTIONS)
 

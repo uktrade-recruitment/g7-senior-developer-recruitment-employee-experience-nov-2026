@@ -1,7 +1,6 @@
 from wagtail import blocks
 from wagtail.contrib.table_block.blocks import TableBlock
 
-
 RICH_TEXT_FEATURES = [
     "bold",
     "italic",

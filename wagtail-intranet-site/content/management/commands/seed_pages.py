@@ -9,7 +9,6 @@ from wagtail.models import Page, Site
 from content.models import ContentPage, SectionPage
 from content.seed_data import SECTIONS
 
-
 LINK_PATTERN = re.compile(r"\[\[([\w-]+)\|([^\]]+)\]\]")
 
 # Credentials for local development only. Never used unless --create-dev-user
@@ -82,9 +81,7 @@ class Command(BaseCommand):
 
     def create_dev_user(self) -> None:
         if not settings.DEBUG:
-            raise CommandError(
-                "--create-dev-user is only allowed when DEBUG is on."
-            )
+            raise CommandError("--create-dev-user is only allowed when DEBUG is on.")
 
         user_model = get_user_model()
         user, created = user_model.objects.get_or_create(

@@ -5,7 +5,7 @@ description = ""
 authors = [
     {name = "Henry Cooksley",email = "henry.cooksley@businessandtrade.gov.uk"}
 ]
-requires-python = "~3.13"
+requires-python = ">=3.13,<3.14"
 dependencies = [
     "django (>=5.2,<5.3)",
     "wagtail (>=7.4,<8)"
@@ -19,8 +19,22 @@ build-backend = "poetry.core.masonry.api"
 [dependency-groups]
 dev = [
     "pytest (>=9.2.0,<10.0.0)",
-    "pytest-django (>=4.14.0,<5.0.0)"
+    "pytest-django (>=4.14.0,<5.0.0)",
+    "ruff (>=0.8.0)",
+    "pre-commit (>=4.0.0)"
 ]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+extend-exclude = ["**/migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ"]
+ignore = ["E501"]  # long strings are left to the formatter
+
+[tool.ruff.lint.per-file-ignores]
+"config/settings/*.py" = ["F403", "F405"]
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.settings.dev"

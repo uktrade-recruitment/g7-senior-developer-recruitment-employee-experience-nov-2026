@@ -250,7 +250,11 @@ SECTIONS = [
                         "table",
                         [
                             ["Office", "Opening hours", "Facilities"],
-                            ["Riverside House", "7am to 7pm", "Cafe, showers, bike store"],
+                            [
+                                "Riverside House",
+                                "7am to 7pm",
+                                "Cafe, showers, bike store",
+                            ],
                             ["Market Square", "8am to 6pm", "Quiet rooms, prayer room"],
                             ["Northgate", "8am to 6pm", "Meeting suites"],
                         ],

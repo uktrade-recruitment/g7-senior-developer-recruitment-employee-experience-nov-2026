@@ -6,7 +6,6 @@ from wagtail.models import Page
 
 from content import blocks as content_blocks
 
-
 MAX_DESCRIPTION_WORDS = 30
 
 
@@ -96,9 +95,7 @@ class ContentPage(BasePage):
     @property
     def headings(self) -> list[str]:
         """Level 2 headings, used for the "On this page" list."""
-        return [
-            block.value for block in self.body if block.block_type == "heading2"
-        ]
+        return [block.value for block in self.body if block.block_type == "heading2"]
 
 
 class SectionPage(BasePage):
@@ -113,9 +110,7 @@ class SectionPage(BasePage):
     )
 
     content_panels = (
-        Page.content_panels
-        + [FieldPanel("intro")]
-        + BasePage.publishing_panels
+        Page.content_panels + [FieldPanel("intro")] + BasePage.publishing_panels
     )
 
     def get_context(self, request, *args, **kwargs):

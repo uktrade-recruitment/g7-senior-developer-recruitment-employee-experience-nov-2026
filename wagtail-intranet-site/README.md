@@ -33,6 +33,24 @@ This project uses [Poetry](https://python-poetry.org/) and requires Python 3.13 
 
 The site is then available at <http://127.0.0.1:8000/> and the Wagtail admin at <http://127.0.0.1:8000/admin/>.
 
+## Linting and formatting
+
+```bash
+poetry run ruff check .          # lint (add --fix to auto-fix)
+poetry run ruff format .         # format
+poetry run ruff format --check . # check formatting only
+```
+
+## Pre-commit hooks
+
+Ruff lint and format checks run on every commit. Install the hook once (from this directory):
+
+```bash
+poetry run pre-commit install
+```
+
+Run the hooks against all files manually with `poetry run pre-commit run --all-files`.
+
 ## Running the tests
 
 ```bash
