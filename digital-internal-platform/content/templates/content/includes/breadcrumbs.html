@@ -1,0 +1,17 @@
+{% load wagtailcore_tags %}
+{% comment %}
+Breadcrumbs for the current page. Wagtail's tree root has depth 1 and the home
+page has depth 2, so the home page itself shows no breadcrumbs.
+{% endcomment %}
+{% if page.depth > 2 %}
+<nav class="breadcrumbs" aria-label="Breadcrumbs">
+    <ol>
+        {% for ancestor in page.get_ancestors %}
+        {% if ancestor.depth > 1 %}
+        <li><a href="{% pageurl ancestor %}">{% if ancestor.depth == 2 %}Home{% else %}{{ ancestor.title }}{% endif %}</a></li>
+        {% endif %}
+        {% endfor %}
+        <li aria-current="page">{{ page.title }}</li>
+    </ol>
+</nav>
+{% endif %}
