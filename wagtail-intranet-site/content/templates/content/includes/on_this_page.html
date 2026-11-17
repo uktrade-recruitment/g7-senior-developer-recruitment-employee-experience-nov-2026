@@ -1,0 +1,10 @@
+{% if page.headings %}
+<nav class="on-this-page" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul>
+        {% for heading in page.headings %}
+        <li><a href="#{{ heading|slugify }}">{{ heading }}</a></li>
+        {% endfor %}
+    </ul>
+</nav>
+{% endif %}

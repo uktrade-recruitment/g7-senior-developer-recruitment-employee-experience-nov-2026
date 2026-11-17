@@ -1,0 +1,10 @@
+{
+  "name": "wagtail-intranet-site",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Frontend tooling for the Wagtail intranet site",
+  "engines": {
+    "node": ">=24 <25",
+    "npm": ">=11"
+  }
+}
