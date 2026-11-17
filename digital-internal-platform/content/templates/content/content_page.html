@@ -1,0 +1,26 @@
+{% extends "content/layout.html" %}
+{% load wagtailcore_tags %}
+
+{% block body_class %}template-contentpage{% endblock %}
+
+{% block main %}
+<h1>{{ page.title }}</h1>
+
+{% if page.last_published_at %}
+<p class="updated">
+    <time datetime="{{ page.last_published_at|date:'c' }}">Updated: {{ page.last_published_at|date:"j F Y" }}</time>
+</p>
+{% endif %}
+
+{% if page.description %}
+<p class="lead">{{ page.description }}</p>
+{% endif %}
+
+{% include "content/includes/on_this_page.html" %}
+
+<div class="body">
+    {% include_block page.body %}
+</div>
+
+{% include "content/includes/publishing_information.html" %}
+{% endblock main %}

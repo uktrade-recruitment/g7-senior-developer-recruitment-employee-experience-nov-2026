@@ -1,0 +1,10 @@
+{% comment %}
+    The "dip" crispy-forms template pack. It renders plain, unstyled HTML
+    so that forms pick up the site's own CSS. See README.md ("Forms").
+{% endcomment %}
+{% if form_tag %}<form {{ flat_attrs|safe }} method="{{ form_method|lower }}"{% if form.is_multipart %} enctype="multipart/form-data"{% endif %}>{% endif %}
+{% if form_method|lower == "post" and not disable_csrf %}{% csrf_token %}{% endif %}
+{% if form_show_errors and form.non_field_errors %}{{ form.non_field_errors }}{% endif %}
+{% if form.form_html %}{{ form.form_html }}{% else %}{% for field in form %}{% include field_template %}{% endfor %}{% endif %}
+{% for input in inputs %}{% include "dip/layout/baseinput.html" %}{% endfor %}
+{% if form_tag %}</form>{% endif %}
