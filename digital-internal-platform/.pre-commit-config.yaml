@@ -4,15 +4,15 @@ repos:
     hooks:
       - id: ruff-check
         args: [--fix]
-        files: ^wagtail-intranet-site/
+        files: ^digital-internal-platform/
       - id: ruff-format
-        files: ^wagtail-intranet-site/
+        files: ^digital-internal-platform/
   - repo: local
     hooks:
       - id: mypy
         name: mypy
-        entry: make -C wagtail-intranet-site typecheck
+        entry: make -C digital-internal-platform typecheck
         language: system
         types: [python]
-        files: ^wagtail-intranet-site/
+        files: ^digital-internal-platform/
         pass_filenames: false

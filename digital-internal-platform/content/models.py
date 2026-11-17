@@ -20,7 +20,7 @@ def validate_description_word_count(value: str) -> None:
 
 
 class BasePage(Page):
-    """Fields and panels shared by every page type on the intranet."""
+    """Fields and panels shared by every page type on the Digital Internal Platform."""
 
     contact_email: models.EmailField = models.EmailField(
         blank=True,
@@ -51,7 +51,7 @@ class BasePage(Page):
 class ContentPage(BasePage):
     """A page of guidance, policy or how-to content.
 
-    Most pages on the intranet are this type: a title, a short description and
+    Most pages on the Digital Internal Platform are this type: a title, a short description and
     a body made of headings, rich text and tables.
     """
 

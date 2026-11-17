@@ -5,5 +5,5 @@ This project contains the technical test for the November 2026 G7 senior develop
 ## Documentation
 
 - [Technical test](TECHNICAL-TEST.md): instructions for candidates.
-- [Wagtail intranet site README](wagtail-intranet-site/README.md): setup, running, testing and tooling for the intranet site.
+- [Digital Internal Platform README](digital-internal-platform/README.md): setup, running, testing and tooling for the Digital Internal Platform.
 - [Copilot instructions](.github/copilot-instructions.md): GitHub Copilot guidance for this repository.

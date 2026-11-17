@@ -83,9 +83,9 @@ TEMPLATES = [
 ]
 
 # Forms are rendered with django-crispy-forms using our own plain template pack
-# in config/templates/intranet/.
-CRISPY_ALLOWED_TEMPLATE_PACKS = ["intranet"]
-CRISPY_TEMPLATE_PACK = "intranet"
+# in config/templates/dip/.
+CRISPY_ALLOWED_TEMPLATE_PACKS = ["dip"]
+CRISPY_TEMPLATE_PACK = "dip"
 
 WSGI_APPLICATION = "config.wsgi.application"
 

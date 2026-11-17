@@ -11,9 +11,9 @@
 <header class="site-header">
     <div class="container site-header__inner">
         {% wagtail_site as current_site %}
-        <a class="site-header__title" href="/">{% firstof current_site.site_name "The Intranet" %}</a>
+        <a class="site-header__title" href="/">{% firstof current_site.site_name "Digital Internal Platform" %}</a>
         <form class="site-header__search" action="{% url 'search' %}" method="get" role="search">
-            <label class="visually-hidden" for="site-search">Search the intranet</label>
+            <label class="visually-hidden" for="site-search">Search the Digital Internal Platform</label>
             <input id="site-search" name="query" type="search" placeholder="Search">
             <button type="submit">Search</button>
         </form>
@@ -32,7 +32,7 @@
 
 <footer class="site-footer">
     <div class="container">
-        <p>This is an example intranet used for recruitment exercises. All content is fictional.</p>
+        <p>This is an example Digital Internal Platform used for recruitment exercises. All content is fictional.</p>
     </div>
 </footer>
 {% endblock content %}

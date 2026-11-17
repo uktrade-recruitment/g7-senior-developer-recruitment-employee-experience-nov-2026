@@ -75,7 +75,9 @@ def test_publishing_information_expands(page: Page, site: str):
 def test_search_finds_page(page: Page, site: str):
     page.goto(site)
 
-    page.get_by_role("searchbox", name="Search the intranet").fill("flexible")
+    page.get_by_role("searchbox", name="Search the Digital Internal Platform").fill(
+        "flexible"
+    )
     page.get_by_role("button", name="Search").click()
 
     expect(page).to_have_url(re.compile(r"/search/\?query=flexible"))

@@ -1,6 +1,6 @@
-# wagtail-intranet-site
+# digital-internal-platform
 
-An intranet site built with [Wagtail](https://wagtail.org/) (Django). It has section and content pages with breadcrumbs, "on this page" navigation, publishing information and fictional example content.
+A Digital Internal Platform built with [Wagtail](https://wagtail.org/) (Django). It has section and content pages with breadcrumbs, "on this page" navigation, publishing information and fictional example content.
 
 ## Requirements
 
@@ -8,7 +8,7 @@ An intranet site built with [Wagtail](https://wagtail.org/) (Django). It has sec
 - [Poetry](https://python-poetry.org/) 2.x
 - Node.js 24 LTS and npm 11 (version pinned in `.node-version`; for example, with fnm, nodenv or mise, or `nvm install $(cat .node-version)`)
 
-Run every command in this README from this directory (`wagtail-intranet-site/`). Commands are wrapped in a `Makefile`; run `make help` to list them all.
+Run every command in this README from this directory (`digital-internal-platform/`). Commands are wrapped in a `Makefile`; run `make help` to list them all.
 
 ## Setup
 
@@ -67,11 +67,11 @@ The SQLite database (`db.sqlite3`) is git-ignored. To start again, delete it and
 | `content/` | Section and content page models, StreamField blocks (`blocks.py`), templates and the `seed_pages` command |
 | `content/seed_data.py` | The fictional example pages |
 | `search/` | The search view, its form (`forms.py`) and template |
-| `config/templates/intranet/` | The plain, unstyled `django-crispy-forms` template pack used to render forms |
+| `config/templates/dip/` | The plain, unstyled `django-crispy-forms` template pack used to render forms |
 
 ### Forms
 
-Forms are Django forms rendered with [django-crispy-forms](https://pypi.org/project/django-crispy-forms/). Set the form's layout and method on a `FormHelper` in the form class, then render it with `{% crispy form %}` (see `search/forms.py` and `search/templates/search/search.html`). The project uses its own `intranet` template pack, which outputs plain HTML so that the site's own CSS applies. Do not write form HTML by hand.
+Forms are Django forms rendered with [django-crispy-forms](https://pypi.org/project/django-crispy-forms/). Set the form's layout and method on a `FormHelper` in the form class, then render it with `{% crispy form %}` (see `search/forms.py` and `search/templates/search/search.html`). The project uses its own `dip` template pack, which outputs plain HTML so that the site's own CSS applies. Do not write form HTML by hand.
 
 ### Views
 
