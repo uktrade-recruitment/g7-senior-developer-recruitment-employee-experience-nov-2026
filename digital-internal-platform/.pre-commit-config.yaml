@@ -1,0 +1,18 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.3
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+        files: ^digital-internal-platform/
+      - id: ruff-format
+        files: ^digital-internal-platform/
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy
+        entry: make -C digital-internal-platform typecheck
+        language: system
+        types: [python]
+        files: ^digital-internal-platform/
+        pass_filenames: false
